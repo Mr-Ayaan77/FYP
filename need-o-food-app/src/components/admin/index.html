@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Need-O-Food - Food Distribution Network</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .portals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .portal-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .portal-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            border-color: rgba(102, 126, 234, 0.5);
+        }
+
+        .portal-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .portal-title {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .portal-description {
+            color: #666;
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+
+        .portal-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .portal-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .admin-card {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+        }
+
+        .user-card {
+            background: linear-gradient(135deg, #4ecdc4, #44a08d);
+        }
+
+        .delivery-card {
+            background: linear-gradient(135deg, #45b7d1, #2980b9);
+        }
+
+        .admin-card .portal-btn {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .user-card .portal-btn {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .delivery-card .portal-btn {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .feature {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            color: white;
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .portal-card {
+                padding: 2rem 1.5rem;
+            }
+            
+            .portal-icon {
+                font-size: 3rem;
+            }
+            
+            .portal-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🍽️ Need-O-Food</h1>
+            <p>Connecting surplus food with those in need through efficient distribution</p>
+        </div>
+
+        <div class="portals-grid">
+            <div class="portal-card admin-card" onclick="location.href='signin.php?portal=admin'">
+                <span class="portal-icon">👨‍💼</span>
+                <h2 class="portal-title">Admin Portal</h2>
+                <p class="portal-description">
+                    Manage the entire food distribution network, track donations, 
+                    assign deliveries, and monitor system analytics.
+                </p>
+                <a href="signin.php?portal=admin" class="portal-btn">Admin Login</a>
+            </div>
+
+            <div class="portal-card user-card" onclick="location.href='user-signin.php'">
+                <span class="portal-icon">👥</span>
+                <h2 class="portal-title">User Portal</h2>
+                <p class="portal-description">
+                    Request food donations, track your requests, 
+                    and connect with the community support network.
+                </p>
+                <a href="user-signin.php" class="portal-btn">User Login</a>
+            </div>
+
+            <div class="portal-card delivery-card" onclick="location.href='delivery-signin.php'">
+                <span class="portal-icon">🚚</span>
+                <h2 class="portal-title">Delivery Portal</h2>
+                <p class="portal-description">
+                    Manage delivery assignments, update delivery status, 
+                    and coordinate with the distribution network.
+                </p>
+                <a href="delivery-signin.php" class="portal-btn">Delivery Login</a>
+            </div>
+        </div>
+
+        <div class="features">
+            <div class="feature">
+                <div class="feature-icon">🤝</div>
+                <h3>Community Driven</h3>
+                <p>Built for the community, by the community</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">⚡</div>
+                <h3>Fast Distribution</h3>
+                <p>Quick and efficient food distribution network</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">📱</div>
+                <h3>Easy to Use</h3>
+                <p>Simple interface for all user types</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🔒</div>
+                <h3>Secure & Reliable</h3>
+                <p>Your data is safe and secure with us</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Add smooth scrolling and interactions
+        document.querySelectorAll('.portal-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
